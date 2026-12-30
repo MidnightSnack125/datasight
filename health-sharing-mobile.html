@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health data sharing prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:0;background:#fff}
+#ss-proto{font:16px/1.5 Inter,system-ui,sans-serif!important;color:#14202a;background:#f4f7f6;border-radius:18px;padding:10px;max-width:440px;margin:0 auto;box-sizing:border-box}
+#ss-proto *{font:inherit!important;letter-spacing:normal!important;text-transform:none!important;text-align:left;color:inherit;margin:0;padding:0;box-sizing:border-box;background:none;border:0}
+#ss-proto strong{font-weight:700!important}
+#ss-proto .ss-phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+#ss-proto .ss-phone{background:#fff;border:1px solid #d3dadd;border-radius:24px;padding:18px}
+#ss-proto h3{font-size:15px!important;font-weight:600!important;color:#4f5e69;margin-bottom:10px}
+#ss-proto .ss-badge{font-size:12px!important;background:#0b6e66;color:#fff;border-radius:20px;padding:2px 10px;margin-left:6px}
+#ss-proto .ss-who{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#ss-proto .ss-av{width:40px;height:40px;border-radius:50%;background:#e1f2ef;display:grid;place-items:center;font-weight:700!important;color:#0b6e66;flex:none}
+#ss-proto .ss-name{font-size:16px!important;font-weight:700!important}
+#ss-proto .ss-note{font-size:13.5px!important;color:#4f5e69}
+#ss-proto .ss-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #d3dadd}
+#ss-proto .ss-row label{flex:1;cursor:pointer;font-size:16px!important}
+#ss-proto .ss-tag{font-size:11.5px!important;color:#93430a;background:#fdeedd;border-radius:6px;padding:1px 7px;margin-left:6px}
+#ss-proto .ss-sw{position:relative;display:block;width:44px;height:26px;border-radius:13px;flex:none}
+#ss-proto .ss-sw:focus-within{outline:3px solid #0b6e66;outline-offset:2px}
+#ss-proto .ss-sw input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+#ss-proto .ss-kn{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;z-index:1}
+#ss-proto .ss-sum{margin-top:12px;background:#e1f2ef;border-radius:12px;padding:12px 14px;font-size:15px!important}
+#ss-proto .ss-sum strong{font-size:15px!important}
+#ss-proto .ss-sum ul{margin:6px 0 0;padding-left:18px;list-style:disc}
+#ss-proto .ss-sum li{font-size:15px!important}
+#ss-proto .ss-alert{margin-top:10px;background:#fdeedd;color:#93430a;border-radius:10px;padding:9px 12px;font-size:14px!important}
+#ss-proto .ss-btn{display:inline-block;margin-top:12px;border:1px solid #b8c2c7;background:#fff;color:#14202a;font-size:15px!important;border-radius:10px;padding:9px 14px;cursor:pointer}
+#ss-proto .ss-conf{margin-top:12px;border:1px solid #d3dadd;border-radius:12px;padding:12px 14px;font-size:15px!important}
+#ss-proto .ss-conf p{margin:0 0 8px;font-size:15px!important}
+#ss-proto #ss-done{margin-top:12px}
+#ss-proto .ss-phones{grid-template-columns:minmax(0,1fr)}
+#ss-proto .ss-phones .ss-phone{display:none;padding:16px}
+#ss-proto .ss-phones[data-show="0"] .ss-phone:nth-child(1),#ss-proto .ss-phones[data-show="1"] .ss-phone:nth-child(2){display:block}
+#ss-proto .ss-tabs{display:flex;gap:8px;margin-bottom:10px}
+#ss-proto .ss-tabs button{flex:1;text-align:center;padding:11px 8px;border-radius:10px;border:1px solid #b8c2c7;background:#fff;cursor:pointer}
+#ss-proto .ss-tabs button[aria-pressed="true"]{background:#0b6e66;border-color:#0b6e66;color:#fff;font-weight:600!important}
+</style>
+</head>
+<body>
+<div id="ss-proto">
+<div class="ss-tabs" id="ss-tabs">
+<button type="button" data-v="0" aria-pressed="true">Proposed</button>
+<button type="button" data-v="1" aria-pressed="false">Today’s style</button>
+</div>
+<div class="ss-phones" id="ss-phones" data-show="0"></div>
+<p class="ss-note" id="ss-done" role="status"></p>
+</div>
+<script>
+(function(){
+var T=[{n:"Heart rate"},{n:"Sleep"},{n:"Activity"},{n:"Lab results"},{n:"Medications",s:1},{n:"Mental health",s:1},{n:"Cycle tracking",s:1}];
+var on={"Heart rate":1,"Sleep":1,"Activity":1},ask=null,msg="";
+var $=function(i){return document.getElementById(i)};
+function phone(p){
+var k=p?"n":"c",sh=T.filter(function(t){return on[t.n]}),se=sh.filter(function(t){return t.s});
+var h='<div class="ss-phone"><h3>'+(p?'Proposed<span class="ss-badge">new</span>':'Today\u2019s style')+'</h3>';
+h+='<div class="ss-who"><div class="ss-av">E</div><div><div class="ss-name">Emma (family)</div><div class="ss-note">Sharing with you since 12 March</div></div></div>';
+T.forEach(function(t,i){var id="ss"+k+i,o=on[t.n];
+h+='<div class="ss-row"><label for="'+id+'">'+t.n+(t.s&&p?'<span class="ss-tag">Sensitive</span>':'')+'</label><span class="ss-sw" style="background:'+(o?'#0b6e66':'#c9d2d6')+'"><input type="checkbox" id="'+id+'" data-t="'+i+'"'+(o?' checked':'')+'><span class="ss-kn" style="left:'+(o?21:3)+'px"></span></span></div>';});
+if(p){
+h+='<div class="ss-sum" aria-live="polite"><strong>'+(sh.length?'Emma can see '+sh.length+' of '+T.length+' topics.':'Emma can\u2019t see any of your health data.')+'</strong>';
+if(sh.length){h+='<ul>'+sh.map(function(t){return '<li>'+t.n+'</li>'}).join('')+'<li>Emma gets notified when this data changes.</li></ul>';}
+h+='</div>';
+if(se.length){h+='<div class="ss-alert">Includes sensitive data: '+se.map(function(t){return t.n}).join(', ')+'. Share only with someone you trust with this.</div>';}
+}
+h+='<button type="button" class="ss-btn" id="ss'+k+'s" data-stop="'+k+'">Stop sharing with Emma</button>';
+if(ask===k){
+h+='<div class="ss-conf"><p><strong>Stop sharing with Emma?</strong></p><p>'+(p?'Emma will stop seeing your '+(sh.length||'shared')+' topics from now on. Removing Emma from your Contacts would not have done this.':'Emma will stop seeing your shared data.')+'</p><button type="button" class="ss-btn" id="ss'+k+'y" data-yes="1">Stop sharing</button> <button type="button" class="ss-btn" id="ss'+k+'n" data-no="1">Keep sharing</button></div>';}
+return h+'</div>';}
+function render(f){$("ss-phones").innerHTML=phone(1)+phone(0);$("ss-done").textContent=msg;if(f){var e=$(f);if(e)e.focus();}}
+$("ss-phones").addEventListener("change",function(e){var i=e.target.getAttribute("data-t");if(i===null)return;on[T[i].n]=e.target.checked?1:0;msg="";render(e.target.id);});
+$("ss-phones").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.hasAttribute("data-stop")){ask=b.getAttribute("data-stop");msg="";render(b.id);}
+else if(b.hasAttribute("data-no")){var k=ask;ask=null;render("ss"+k+"s");}
+else if(b.hasAttribute("data-yes")){T.forEach(function(t){on[t.n]=0});ask=null;msg="Stopped sharing with Emma.";render();}});
+render();
+$("ss-tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+$("ss-phones").setAttribute("data-show",b.getAttribute("data-v"));
+[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});});
+})();
+</script>
+</body>
+</html>
