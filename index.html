@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DataSight</title>
+<meta name="claude:search" content="DataSight is an independent concept prototype of a privacy dashboard with a dark glassmorphism look. You switch sample health, photo and location sharing on and off and see ring charts, who can read each item and what you would lose.">
+<style>
+:root{color-scheme:dark;--ink:#eff5ff;--mute:#a9b6cc;--pink:#2e72e6;--cyan:#0a53d0;--blue:#0c3c8f;--glass:rgba(255,255,255,.08);--edge:rgba(255,255,255,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#020408}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.45 "Times New Roman",Times,serif;background:radial-gradient(circle at 10% 0,#0b367f,transparent 45%),radial-gradient(circle at 95% 35%,#0a409d,transparent 45%),radial-gradient(circle at 30% 100%,#062b6a,transparent 40%),#020408}
+.app{display:grid;grid-template-columns:180px 1fr;gap:14px;max-width:1040px;margin:auto;padding:14px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:16px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 30px rgba(0,4,12,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+h1{font-size:1.5rem;margin:0}h2{font-size:1rem;font-weight:500;margin:0 0 10px}
+p{margin:3px 0}.note{color:var(--mute);font-size:.82rem}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--glass);border:1px solid var(--edge);border-radius:12px;padding:8px 14px}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button[aria-pressed=true]{background:linear-gradient(100deg,rgba(10,83,208,.45),rgba(12,60,143,.35))}
+nav{display:flex;flex-direction:column;gap:8px}nav button{text-align:left}
+main{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-content:start;min-width:0}
+.top{grid-column:span 6;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.stat{grid-column:span 2;display:flex;gap:12px;align-items:center;text-align:left}
+.ring{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) var(--v),rgba(255,255,255,.14) 0)}
+.ring b{width:48px;height:48px;border-radius:50%;background:#06142b;display:grid;place-items:center;font-size:.85rem}
+.half{grid-column:span 3}.wide{grid-column:span 6}
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.12);margin:4px 0 12px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c),#fff6);transition:width .3s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--edge)}
+.row .sw{flex:none;position:relative;width:46px;height:26px;padding:0;border-radius:20px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true]{background:linear-gradient(90deg,var(--pink),var(--blue))}.sw[aria-checked=true]::after{left:23px}
+.ask{margin-top:10px;border:1px solid var(--cyan);border-radius:14px;padding:12px}.ask button{margin:8px 8px 0 0}
+@media(max-width:700px){.app{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap}.stat,.half{grid-column:span 6}}
+.intro{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:#010306}
+.intro h1{font-size:clamp(2.8rem,10vw,5rem);font-weight:500;letter-spacing:.02em}.intro p{position:relative;max-width:31rem}
+.intro .lead{font-size:clamp(1.15rem,3.5vw,1.45rem);margin:18px 0}.intro h1,.intro button{position:relative}
+.intro .next{margin-top:28px;padding:11px 56px;font-size:1.15rem;border:0;background:linear-gradient(100deg,#042f78,#042660);box-shadow:0 0 28px #0a53d088}
+.intro .back{position:absolute;top:18px;left:18px}
+.glow{position:absolute;border-radius:50%;filter:blur(30px);pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+.g1{width:min(85vw,560px);aspect-ratio:1;border:60px solid #0a53d0;opacity:.55}
+.g2{width:340px;height:340px;right:-120px;top:-100px;border:55px solid #083279;opacity:.8}
+.g3{width:300px;height:300px;left:-110px;bottom:-110px;background:#0a409d;opacity:.5}
+@keyframes drift{to{transform:translate(24px,-18px) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+.soon{opacity:.55}nav button:disabled{cursor:default;opacity:.55}
+[hidden]{display:none!important}
+.learn{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px}
+.learn h2{margin:0;font-size:1.15rem}
+.article{position:relative;max-width:720px;margin:auto;padding:18px 14px 40px}.article h1{font-size:clamp(1.8rem,6vw,2.6rem);margin:20px 0}
+.article .glass{margin-bottom:14px}.article li{margin:5px 0}.article a{color:var(--cyan)}
+aside{display:flex;flex-direction:column}aside>.note:last-child{margin-top:auto;padding-top:40px}
+main{grid-template-rows:auto auto 1fr}.controls{display:flex;flex-direction:column}.controls h2{font-size:1.35rem}.controls .row{flex:1;min-height:100px;font-size:1.2rem}.controls .row .note{font-size:.98rem}
+@media(max-width:700px){.learn{grid-column:span 6}}
+button,input{font-family:"Times New Roman",Times,serif}
+/* glass with readable text after the intro screens */
+body{background:radial-gradient(circle at 8% 5%,rgba(14,72,170,.85),transparent 42%),radial-gradient(circle at 92% 38%,rgba(10,83,208,.6),transparent 40%),radial-gradient(circle at 30% 95%,rgba(8,57,140,.75),transparent 45%),radial-gradient(circle at 60% 55%,rgba(5,36,90,.55),transparent 45%),#020812}
+.app .glass,.article .glass{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(2,12,30,.42) 45%,rgba(2,12,30,.5));border-color:rgba(255,255,255,.26)}
+.app,.article{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}.app .note,.article .note{color:#d5deed;font-size:1rem}
+.app .soon,.app nav button:disabled{opacity:.75}
+.article p,.article li{font-size:1.15rem}.article .note{font-size:1rem}
+/* brighter blues */
+.intro{background:radial-gradient(circle at 50% 50%,#0a3fae,#05205f 55%,#03123a)}
+.intro .g1{border-color:#1e7bff;opacity:.85}.intro .g2{border-color:#2f8fff;opacity:.95}.intro .g3{background:#1668ff;opacity:.8}
+.intro .next{background:linear-gradient(100deg,#0066ff,#0052d6);box-shadow:0 0 32px #3d94ffcc}
+body{background:radial-gradient(circle at 8% 5%,rgba(20,100,240,.95),transparent 44%),radial-gradient(circle at 92% 38%,rgba(40,130,255,.72),transparent 42%),radial-gradient(circle at 30% 95%,rgba(18,85,215,.86),transparent 47%),radial-gradient(circle at 60% 55%,rgba(10,60,160,.65),transparent 47%),#041536}
+/* dashboard only: blue and purple */
+body:has(#p3:not([hidden])){background:radial-gradient(circle at 8% 5%,rgba(139,60,246,.82),transparent 40%),radial-gradient(circle at 92% 38%,rgba(40,130,255,.88),transparent 50%),radial-gradient(circle at 30% 95%,rgba(124,58,237,.55),transparent 42%),radial-gradient(circle at 70% 70%,rgba(18,85,215,.9),transparent 52%),#0a0f40}
+#p3{--pink:#a66bff;--cyan:#4da3ff;--blue:#6f7dff}
+#p3 .ring b{background:#1d1452}
+#p3 .glass{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(20,12,70,.4) 45%,rgba(20,12,70,.48))}
+#p3 nav button[aria-pressed=true]{background:linear-gradient(100deg,rgba(139,60,246,.75),rgba(40,130,255,.6))}
+#p3 .sw[aria-checked=true]{background:linear-gradient(100deg,rgba(139,60,246,.95),rgba(40,130,255,.9))}
+#p3 .sw[aria-checked=true],#p3 nav button[aria-pressed=true]{background:linear-gradient(100deg,#0066ff,#0052d6)}
+.intro .next,#p3 .sw[aria-checked=true]{background:linear-gradient(100deg,#1a7aff,#0a64ee)}
+#p3 nav button[aria-pressed=true]{background:linear-gradient(100deg,rgba(139,60,246,.95),rgba(26,122,255,.9))}
+.article a,.article a:visited{color:#dca8ff;font-weight:700}
+#p3 nav button[aria-pressed=true]{border-color:var(--edge);background-origin:border-box;background-repeat:no-repeat}
+</style>
+</head>
+<body>
+<section class="intro" id="p1"><div class="glow g1"></div><div class="glow g3"></div>
+<h1 tabindex="-1">DataSight</h1><p class="lead">See what data is being shared and how you’re protected</p><button class="next" data-page="2">Next</button></section>
+<section class="intro" id="p2" hidden><div class="glow g2"></div><div class="glow g3"></div><button class="back" data-page="1">Back</button>
+<p class="lead" tabindex="-1">When you share personal data with us, we take this very seriously. However, we want you to have more visibility into our processes, so you can see and control what you feel comfortable sharing with us.</p><button class="next" data-page="3">Next</button><p class="note" style="margin-top:28px">Independent concept. Not made by or affiliated with Apple.</p></section>
+<section class="article" id="p4" hidden><button data-page="3">Back to dashboard</button><h1 tabindex="-1">How we protect and encrypt your data</h1><div class="glass"><h2>On your iPhone</h2><p>Encryption scrambles data so it can’t be read without the right key. Apple states that when your device is locked with a passcode or biometrics, Health data is encrypted. Medical ID is the exception, and some workout data can show while locked.</p></div><div class="glass"><h2>In iCloud</h2><p>Health data is encrypted while travelling and while stored. With two-factor authentication on, Apple states it can’t read your synced health and activity data.</p></div><div class="glass"><h2>Cloud processing for AI</h2><p>Many Apple Intelligence features run on your device. Bigger tasks may use Private Cloud Compute, Apple’s system of privacy-protected servers. Apple states the data isn’t stored or made accessible to Apple, and isn’t kept after your request.</p></div><div class="glass"><h2>What encryption can’t do</h2><p>It can’t stop someone reading your unlocked phone, or control what an app or person does with data you’ve shared.</p></div><p class="note">Sources, checked December 2026: <a href="https://www.apple.com/legal/privacy/data/en/health-app/" target="_blank" rel="noopener">Apple Health privacy</a>. Independent concept, not made by or affiliated with Apple.</p></section>
+<section class="article" id="p5" hidden><button data-page="3">Back to dashboard</button><h1 tabindex="-1">Your health data and AI</h1><div class="glass"><h2>Does Apple use AI on health data?</h2><p>Yes, on supported devices with Apple Intelligence. It can summarise trends, highlight relevant information and offer personalised guidance that you choose to enable.</p></div><div class="glass"><h2>Where does it happen?</h2><p>Often on your device. Some tasks send information, such as health insights, to Private Cloud Compute. Apple states it isn’t stored or accessible to Apple.</p></div><div class="glass"><h2>Asking Siri</h2><p>Apple protects requests Siri recognises as being about Health data. <strong>If Siri doesn’t recognise one, any health information in it is sent to Apple.</strong></p></div><div class="glass"><h2>How to opt out</h2><ul><li>Siri’s access: Settings → Apps → Health → Data Access &amp; Devices → Siri, then turn off Access Health Data.</li><li>Health features: in Health, tap Browse or your profile, choose the category or feature and turn it off.</li><li>In DataSight, you can also remove Siri’s access with the <strong>Siri AI health questions</strong> switch on the dashboard.</li></ul></div><p class="note">Sources, checked December 2026: <a href="https://www.apple.com/legal/privacy/data/en/health-app/" target="_blank" rel="noopener">Apple Health privacy</a> · <a href="https://support.apple.com/en-us/118493" target="_blank" rel="noopener">Siri access to Health</a>. Independent concept, not made by or affiliated with Apple.</p></section>
+<div class="app" id="p3" hidden>
+<aside class="glass"><h1 tabindex="-1">DataSight</h1><p class="note">See where your data goes.</p><br><nav id="nav" aria-label="Data type"></nav><br><p><button data-page="1">Visit Home Page</button></p><p class="note">Independent concept with sample data. Not made by or affiliated with Apple.</p></aside>
+<main id="main"></main>
+</div>
+<script>
+// key: [name, what changes if turned off]
+var D={
+Health:{c:"var(--pink)",k:{sync:["iCloud Health sync","Health data would stop syncing to your other devices."],siri:["Siri AI health questions","You couldn’t ask Siri about your health trends."],app:["Fitness app access","The app gets no new data. Copies it already has may remain."]}},
+};
+var on={sync:1,siri:1,app:1,cloud:1,adp:0,find:1,friend:1},tab="Health",view="Proposed",ask=null;
+function who(k){
+if(k==="adp")return on.adp?"Apple can’t help recover your data":"Off: Apple can help recover your data";
+if(!on[k])return "Off in this demo";
+return {sync:"Apple states: only your trusted devices, with two-factor authentication on",siri:"Apple states: recognised health requests aren’t stored or accessible to Apple. Unrecognised ones are sent to Apple",app:"Unknown once the app copies it to its servers",cloud:on.adp?"Apple states: only your trusted devices":"You, and Apple holds a key",find:"Apple states: location reports are end-to-end encrypted",friend:"Your friend can see where you are"}[k];}
+function btn(id,text,attr){return '<button id="'+id+'" '+attr+'>'+text+'</button>'}
+function render(f){
+var cur=D[tab];
+document.getElementById("nav").innerHTML=btn("nHealth","Health",'aria-pressed="true"')+["Photos","Location"].map(function(t){return '<button disabled>'+t+' <small>(coming soon)</small></button>'}).join('');
+var count=Object.keys(cur.k).filter(function(k){return on[k]}).length;
+var h='<div class="top glass" aria-live="polite"><div><h2>Your health privacy at a glance</h2><p class="note">'+count+' of 3 health settings are on. '+(on.app?'Check your fitness app’s privacy policy.':'Fitness app access is off. It may still hold earlier copies.')+'</p></div></div>';
+h+=[["4","How we protect your data","protection"],["5","Your health data and AI","AI"]].map(function(x){return '<div class="glass learn"><h2>'+x[1]+'</h2><button id="more'+x[0]+'" data-page="'+x[0]+'">See more about '+x[2]+'</button></div>'}).join('');
+h+='<section class="glass wide controls"><h2>'+tab+' controls</h2>'+Object.keys(cur.k).map(function(k){return '<div class="row"><div>'+cur.k[k][0]+'<p class="note">'+who(k)+'</p>'+'</div><button class="sw" id="c'+k+'" role="switch" aria-checked="'+!!on[k]+'" aria-label="'+cur.k[k][0]+'" data-k="'+k+'"></button></div>'}).join('')+'<p class="note">Switches only change this demo, not your device.</p>';
+if(ask){var i=cur.k[ask],m=ask==="adp"&&!on.adp?"Apple couldn’t help recover your data. You’d need a recovery key or contact.":on[ask]?i[1]:"This turns "+i[0]+" back on.";h+='<div class="ask" role="alert"><strong>Turn '+(on[ask]?"off ":"on ")+i[0]+'?</strong><p>'+m+'</p>'+btn("yes",on[ask]?"Turn off":"Turn on","")+btn("no","Cancel","")+'</div>'}
+document.getElementById("main").innerHTML=h+'</section>';
+var e=f&&document.getElementById(f);if(e)e.focus();}
+document.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+if(d.page){["1","2","3","4","5"].forEach(function(p){document.getElementById("p"+p).hidden=p!==d.page});var t=document.querySelector("#p"+d.page+" [tabindex]");window.scrollTo(0,0);t.focus({preventScroll:true});return}
+if(b.id==="nHealth")return;
+if(d.k){ask=d.k;render("yes");return}
+else{var k=ask;if(b.id==="yes")on[k]=on[k]?0:1;ask=null;render("c"+k);return}
+render(b.id)});
+render();
+</script>
+</body>
+</html>
